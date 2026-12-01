@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import InfoGraphic from '../components/InfoGraphic.astro';
+const archivos = ['boxModel.png','cascada.png','Chuleta visual de CSS Flexbox y Grid.png','Chuleta Visual de CSS_ Flexbox y Grid.png','chuletadefflexgrid.png','conexionCssyHtml.png','cssesencial.png','cssIntro.jpeg','Diseño responsive_ espacios que se adaptan.png','display.png','espacio.png','flex2.png','flexbox1.png','fllexpadre.png','grid1.png','Guía básica de CSS y HTML en español.png','Guía visual del modelo de cajas CSS.png','Guía visual para dar estilo al texto.png','Imagen de ChatGPT 3 oct 2026, 12_33_18.png','Infografía CSS Grid_ Áreas y Layouts Responsive.png','Infografía de Selectores CSS.png','Infografía_ Display y flujo normal en CSS.png','Infografía_ Display y flujo normal.png','position.png','pseudoclases.png','responsive.png','resumen1.png','resumen2.png','resumenflex.png','selectores.png'];
+const titulo = (archivo) => archivo.replace(/\.(png|jpeg)$/i,'').replace(/_/g,' ');
+---
+<Base title="Resumen visual · CSS Esencial">
+  <p class="eyebrow">Recurso de consulta</p>
+  <h1>Resumen visual</h1>
+  <p class="lead">Todas las infografías disponibles en el manual, reunidas para repasar los conceptos de forma visual. Pulsa una imagen para abrirla a tamaño completo.</p>
+  <section class="visual-note"><h2>Cómo usar este resumen</h2><p>Consulta las infografías después de estudiar la lección correspondiente. Ayudan a recordar, pero no sustituyen la práctica con HTML y CSS.</p></section>
+  <div class="visual-grid">{archivos.map((archivo) => <InfoGraphic src={`/images/${archivo}`} alt={`Infografía de CSS: ${titulo(archivo)}`} caption={titulo(archivo)} />)}</div>
+</Base>

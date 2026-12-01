@@ -1,9 +1,520 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/images/favicon.png"><title>Tema 9 · Diseño responsive esencial</title><link rel="stylesheet" href="/_astro/cascada.B6YYPfrV.css"></head><body><a class="skip" href="#contenido">Saltar al contenido</a><header><a href="/" class="brand">CSS <span>Esencial</span></a><p>Aprende CSS desde cero</p></header><div class="shell"><aside><nav aria-label="Índice"><section><h2>Fundamentos</h2><ol><li><a href="/primeros-pasos/">1. Primeros pasos con CSS</a></li><li><a href="/selectores/">2. Selectores básicos</a></li><li><a href="/cascada/">3. Cascada, especificidad y herencia</a></li><li><a href="/colores-texto/">4. Colores, fondos y texto</a></li></ol></section><section><h2>Cajas y maquetación</h2><ol><li><a href="/modelo-caja/">5. Modelo de caja esencial</a></li><li><a href="/visualizacion/">6. Visualización de elementos</a></li><li><a href="/flexbox/">7. Flexbox esencial</a></li><li><a href="/grid/">8. CSS Grid esencial</a></li></ol></section><section><h2>Diseño y adaptación</h2><ol><li><a href="/responsive/" aria-current="page">9. Diseño responsive esencial</a></li></ol></section></nav></aside><main id="contenido"> <header class="lesson-header"><p class="eyebrow">Tema 9 · CSS Esencial</p><h1>Diseño responsive esencial</h1><p class="lead">Una página responsive se adapta al espacio disponible, no a una lista rígida de dispositivos.</p></header> <nav class="lesson-index" aria-label="Apartados de la lección"><strong>En esta lección</strong><a href="#concepto">Comprende el concepto</a><a href="#ejemplo">Observa un ejemplo</a><a href="#laboratorio">Experimenta</a><a href="#practica">Prueba tú</a><a href="#resumen">Resumen de consulta</a><a href="#comprobacion">Comprueba lo aprendido</a></nav> <section class="objectives"><h2>Qué vas a aprender</h2><ul><li>Evitar anchuras fijas</li><li>Usar media queries</li><li>Crear columnas adaptables</li></ul></section> <section id="concepto"><h2>Comprende el concepto</h2><p>Incluye meta viewport. width:100% permite ocupar el contenedor y max-width fija un límite. Las imágenes deben poder reducirse. Mobile First escribe primero la base de una columna y añade @media min-width cuando el contenido necesita más espacio. Los puntos de ruptura son orientativos.</p><aside class="key"><strong>Idea clave.</strong> No memorices una regla aislada: relaciona siempre el selector, la propiedad y el resultado visible.</aside></section> <section class="development"><h2>Adaptarse al espacio disponible</h2><p>Responsive no significa diseñar para una lista de dispositivos: significa que el contenido puede cambiar de forma cuando cambia el espacio. La meta viewport permite que el navegador móvil use el ancho real del dispositivo.</p></section><section class="development"><h2>Primero flexible, después límite</h2><p>width:100% permite ocupar el contenedor y max-width evita que una lectura se vuelva demasiado ancha. Las imágenes deben poder reducirse con max-width:100% y height:auto.</p></section><section class="development"><h2>Mobile First y media queries</h2><p>Escribe primero una columna, que funciona en cualquier pantalla. Después usa @media (min-width:...) para añadir columnas cuando caben. Los breakpoints se eligen cuando el contenido lo pide, no por una cifra obligatoria.</p></section><section id="ejemplo" class="example"><h2>Observa un ejemplo</h2><p>Lee primero el HTML: indica qué hay en la página. Después observa la regla CSS y compara el resultado.</p><div class="code-grid"><div><h3>HTML</h3><pre><code id="html-code">&lt;section class=&quot;catalogo&quot;&gt;&lt;article&gt;A&lt;/article&gt;&lt;article&gt;B&lt;/article&gt;&lt;/section&gt;</code></pre><button class="copy" data-copy="html-code">Copiar HTML</button></div><div><h3>CSS</h3><pre><code id="css-code">.catalogo { display:grid; grid-template-columns:1fr; gap:16px; }
-@media (min-width:768px) { .catalogo { grid-template-columns:repeat(2,1fr); } }</code></pre><button class="copy" data-copy="css-code">Copiar CSS</button></div></div><div class="result"><h3>Resultado en el navegador</h3><iframe title="Ejemplo del tema 9" sandbox="" srcdoc="<!doctype html><style>body{font:16px/1.5 system-ui;padding:16px;color:#272332;background:#fff}.catalogo { display:grid; grid-template-columns:1fr; gap:16px; }
-@media (min-width:768px) { .catalogo { grid-template-columns:repeat(2,1fr); } }</style><section class=&#34;catalogo&#34;><article>A</article><article>B</article></section>"></iframe><p>El navegador aplica la regla únicamente a los elementos que coinciden con el selector.</p></div></section> <figure class="infographic"><a href="/images/Diseño responsive_ espacios que se adaptan.png" target="_blank" rel="noopener"><img src="/images/Diseño responsive_ espacios que se adaptan.png" alt="Diseño responsive y tamaños" loading="lazy"></a><figcaption>Diseño responsive: espacio disponible. <a href="/images/Diseño responsive_ espacios que se adaptan.png" target="_blank" rel="noopener">Ampliar</a></figcaption></figure><section id="laboratorio" class="lab"><h2>Laboratorio guiado</h2><p>Cambia un valor, observa el efecto y lee el CSS generado. Después restaura el punto de partida.</p><label for="lab-input">Color del texto <input id="lab-input" type="color" min="8" max="64" value="#6d3fa9"></label><div id="lab-output" class="lab-output" style="padding:1rem;background:#f2ebfa;color:#6d3fa9">Este resultado cambia cuando modificas el control.</div><code id="lab-code"></code><div class="actions"><button type="button" id="lab-copy">Copiar CSS</button><button type="button" id="lab-reset">Restaurar</button></div><p id="lab-note" aria-live="polite"></p></section> <section id="practica" class="practice"><h2>Prueba tú</h2><p>Haz un catálogo de una columna y añade dos columnas a partir de 768px.</p><details><summary>Ver una orientación</summary><p>Escribe primero el HTML, enlaza tu hoja CSS y añade una única regla. Guarda los dos archivos y actualiza el navegador. Si no ves cambios, revisa el selector, los dos puntos y la ruta del archivo.</p></details></section> <section id="resumen"><h2>Resumen de consulta</h2><div class="table-wrap"><table><thead><tr><th>Elemento</th><th>Para qué sirve</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>width:100%</code></td><td>ancho flexible</td><td><code>width:100%</code></td></tr><tr><td><code>max-width</code></td><td>límite</td><td><code>max-width:600px</code></td></tr><tr><td><code>@media</code></td><td>regla condicional</td><td><code>min-width:768px</code></td></tr></tbody></table></div></section> <section id="comprobacion" class="quiz"><h2>Comprueba lo aprendido</h2><p>Marca una opción por pregunta y corrige al final. Las respuestas no se muestran hasta que decidas comprobarlas.</p><fieldset data-correct="0"><legend>1. ¿Qué configura el ancho móvil?</legend><label><input type="radio" name="q0" value="0"> meta viewport</label><label><input type="radio" name="q0" value="1"> title</label><label><input type="radio" name="q0" value="2"> footer</label><label><input type="radio" name="q0" value="3"> hover</label><p hidden>viewport adapta el área visual.</p></fieldset><fieldset data-correct="0"><legend>2. ¿Qué evita crecer demasiado?</legend><label><input type="radio" name="q1" value="0"> max-width</label><label><input type="radio" name="q1" value="1"> font-style</label><label><input type="radio" name="q1" value="2"> ID</label><label><input type="radio" name="q1" value="3"> float</label><p hidden>max-width pone un límite.</p></fieldset><fieldset data-correct="0"><legend>3. ¿Qué enfoque empieza en móvil?</legend><label><input type="radio" name="q2" value="0"> Mobile First</label><label><input type="radio" name="q2" value="1"> Desktop Last</label><label><input type="radio" name="q2" value="2"> Float First</label><label><input type="radio" name="q2" value="3"> ID First</label><p hidden>Primero base pequeña.</p></fieldset><fieldset data-correct="0"><legend>4. ¿Qué introduce breakpoint?</legend><label><input type="radio" name="q3" value="0"> @media</label><label><input type="radio" name="q3" value="1"> @font</label><label><input type="radio" name="q3" value="2"> @keyframes</label><label><input type="radio" name="q3" value="3"> @import</label><p hidden>@media aplica reglas según condición.</p></fieldset><fieldset data-correct="1"><legend>5. ¿Los breakpoints son fijos?</legend><label><input type="radio" name="q4" value="0"> Sí</label><label><input type="radio" name="q4" value="1"> No</label><label><input type="radio" name="q4" value="2"> Solo 768</label><label><input type="radio" name="q4" value="3"> Solo 1024</label><p hidden>Se eligen según el contenido.</p></fieldset><div class="actions"><button id="grade" type="button">Corregir</button><button id="restart" type="button">Reiniciar</button></div><p id="score" aria-live="polite"></p></section> <nav class="topic-nav" aria-label="Lecciones"> <a href="/grid/">← Tema 8</a> <span></span> </nav> </main></div><footer><p>CSS Esencial · Material de estudio práctico</p><p>Para ampliar tus conocimientos, visita el <a href="https://resumencss.vercel.app/">manual completo de CSS</a>.</p></footer></body></html> <script>
-const copyText=async(id,note)=>{try{await navigator.clipboard.writeText(document.querySelector('#'+id).textContent);note.textContent='Código copiado.'}catch{note.textContent='No se pudo copiar automáticamente: selecciona el código y cópialo manualmente.'}};
-document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',()=>copyText(button.dataset.copy,button)));
-const input=document.querySelector('#lab-input'),out=document.querySelector('#lab-output'),code=document.querySelector('#lab-code'),note=document.querySelector('#lab-note'),size=input.type==='range';
-function update(){const value=input.value+(size?'px':'');out.style[size?'fontSize':'color']=value;code.textContent=(size?'font-size: ':'color: ')+value+';';note.textContent=size?'El tamaño cambia sin modificar la estructura HTML.':'El color se aplica al texto del resultado.'} input.addEventListener('input',update);document.querySelector('#lab-reset').onclick=()=>{input.value=size?20:'#6d3fa9';update();note.textContent='Valores iniciales restaurados.'};document.querySelector('#lab-copy').onclick=()=>copyText('lab-code',note);update();
-const fields=[...document.querySelectorAll('.quiz fieldset')];document.querySelector('#grade').onclick=()=>{let score=0;fields.forEach(field=>{const chosen=field.querySelector('input:checked'),ok=chosen&&+chosen.value===+field.dataset.correct;score+=ok?1:0;field.querySelector('p').hidden=false;field.className=ok?'correct':'incorrect'});document.querySelector('#score').textContent=`Resultado: ${score} de ${fields.length}.`};document.querySelector('#restart').onclick=()=>{fields.forEach(field=>{field.querySelectorAll('input').forEach(input=>input.checked=false);field.querySelector('p').hidden=true;field.className='' });document.querySelector('#score').textContent=''};
-</script>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/images/favicon.png"><title>Tema 9 · Diseño responsive esencial</title><link rel="stylesheet" href="/_astro/cascada.7DwhRSMg.css">
+<link rel="stylesheet" href="/_astro/responsive.CxWkQksb.css"></head><body><a class="skip" href="#contenido">Saltar al contenido</a><header><a href="/" class="brand">CSS <span>Esencial</span></a><p>Aprende CSS desde cero</p></header><div class="shell"><aside><nav aria-label="Índice"><section><h2>Fundamentos</h2><ol><li><a href="/primeros-pasos/">1. Primeros pasos con CSS</a></li><li><a href="/selectores/">2. Selectores básicos</a></li><li><a href="/cascada/">3. Cascada, especificidad y herencia</a></li><li><a href="/colores-texto/">4. Colores, fondos y texto</a></li></ol></section><section><h2>Cajas y maquetación</h2><ol><li><a href="/modelo-caja/">5. Modelo de caja esencial</a></li><li><a href="/visualizacion/">6. Visualización de elementos</a></li><li><a href="/flexbox/">7. Flexbox esencial</a></li><li><a href="/grid/">8. CSS Grid esencial</a></li></ol></section><section><h2>Diseño y adaptación</h2><ol><li><a href="/responsive/" aria-current="page">9. Diseño responsive esencial</a></li></ol></section><section class="visual-nav"><a href="/resumen-visual/">Resumen visual</a></section></nav></aside><main id="contenido"> <header class="lesson-header" data-astro-cid-e5rawxd6> <p class="eyebrow" data-astro-cid-e5rawxd6>Tema 9 · CSS Esencial</p> <h1 data-astro-cid-e5rawxd6>Diseño responsive esencial</h1> <p class="lead" data-astro-cid-e5rawxd6>
+Aprende a crear páginas web que adapten su apariencia
+      al tamaño de la pantalla utilizando CSS y media queries.
+</p> </header> <nav class="lesson-index" aria-label="Apartados" data-astro-cid-e5rawxd6> <strong data-astro-cid-e5rawxd6>En esta lección</strong> <a href="#introduccion" data-astro-cid-e5rawxd6>Diseño responsive</a> <a href="#viewport" data-astro-cid-e5rawxd6>Meta viewport</a> <a href="#anchuras" data-astro-cid-e5rawxd6>Anchuras flexibles</a> <a href="#breakpoints" data-astro-cid-e5rawxd6>Breakpoints</a> <a href="#media-html" data-astro-cid-e5rawxd6>Atributo media en HTML</a> <a href="#media-css" data-astro-cid-e5rawxd6>Regla @media en CSS</a> <a href="#enfoques" data-astro-cid-e5rawxd6>Mobile First y Desktop First</a> <a href="#columnas" data-astro-cid-e5rawxd6>Columnas adaptables</a> <a href="#comprobacion" data-astro-cid-e5rawxd6>Comprobar el diseño</a> <a href="#practica" data-astro-cid-e5rawxd6>Actividad práctica</a> <a href="#autoevaluacion" data-astro-cid-e5rawxd6>Autoevaluación</a> </nav> <section class="objectives" data-astro-cid-e5rawxd6> <h2 data-astro-cid-e5rawxd6>Qué vas a aprender</h2> <ul data-astro-cid-e5rawxd6> <li data-astro-cid-e5rawxd6>Comprender qué es el diseño responsive.</li> <li data-astro-cid-e5rawxd6>Utilizar anchuras flexibles.</li> <li data-astro-cid-e5rawxd6>Entender qué es un punto de ruptura.</li> <li data-astro-cid-e5rawxd6>Enlazar diferentes hojas de estilos según el ancho disponible.</li> <li data-astro-cid-e5rawxd6>Utilizar media queries dentro de CSS.</li> <li data-astro-cid-e5rawxd6>Diferenciar Mobile First y Desktop First.</li> <li data-astro-cid-e5rawxd6>Comprobar una página en diferentes tamaños de pantalla.</li> </ul> </section>  <section id="introduccion" data-astro-cid-e5rawxd6> <h2 data-astro-cid-e5rawxd6>1. ¿Qué es el diseño responsive?</h2> <p data-astro-cid-e5rawxd6>
+Una página web puede visualizarse desde un ordenador,
+      una tableta o un teléfono móvil. Cada dispositivo
+      dispone de un espacio diferente para mostrar el contenido.
+</p> <p data-astro-cid-e5rawxd6>
+El diseño responsive, también llamado diseño web
+      adaptable, permite que una misma página modifique
+      su presentación según el espacio disponible.
+</p> <p data-astro-cid-e5rawxd6>
+No necesitamos crear una página HTML diferente para
+      cada dispositivo. Utilizamos el mismo contenido HTML
+      y adaptamos su apariencia mediante CSS.
+</p> <div class="device-comparison" data-astro-cid-e5rawxd6> <div class="device-example desktop-example" data-astro-cid-e5rawxd6> <strong data-astro-cid-e5rawxd6>Ordenador</strong> <div class="device-screen" data-astro-cid-e5rawxd6> <div class="mock-header" data-astro-cid-e5rawxd6>Mi página web</div> <div class="mock-content desktop-content" data-astro-cid-e5rawxd6> <div data-astro-cid-e5rawxd6>Contenido 1</div> <div data-astro-cid-e5rawxd6>Contenido 2</div> <div data-astro-cid-e5rawxd6>Contenido 3</div> </div> <div class="mock-footer" data-astro-cid-e5rawxd6>Pie de página</div> </div> </div> <div class="device-example mobile-example" data-astro-cid-e5rawxd6> <strong data-astro-cid-e5rawxd6>Móvil</strong> <div class="device-screen" data-astro-cid-e5rawxd6> <div class="mock-header" data-astro-cid-e5rawxd6>Mi página web</div> <div class="mock-content mobile-content" data-astro-cid-e5rawxd6> <div data-astro-cid-e5rawxd6>Contenido 1</div> <div data-astro-cid-e5rawxd6>Contenido 2</div> <div data-astro-cid-e5rawxd6>Contenido 3</div> </div> <div class="mock-footer" data-astro-cid-e5rawxd6>Pie de página</div> </div> </div> </div> <p data-astro-cid-e5rawxd6>
+Observa que el contenido es el mismo. Lo que cambia
+      es la distribución de los elementos para aprovechar
+      mejor el espacio disponible.
+</p> <figure class="infographic"><a href="/images/Diseño responsive_ espacios que se adaptan.png" target="_blank" rel="noopener"><img src="/images/Diseño responsive_ espacios que se adaptan.png" alt="Infografía sobre diseño responsive y adaptación a diferentes tamaños de pantalla" loading="lazy"></a><figcaption>Diseño responsive: espacios que se adaptan. <a href="/images/Diseño responsive_ espacios que se adaptan.png" target="_blank" rel="noopener">Ampliar</a></figcaption></figure> <aside class="key" data-astro-cid-e5rawxd6> <strong data-astro-cid-e5rawxd6>Idea fundamental.</strong>
+HTML define el contenido de la página. CSS permite
+      adaptar su presentación a diferentes tamaños de pantalla.
+</aside> </section>  <section id="viewport" data-astro-cid-e5rawxd6> <h2 data-astro-cid-e5rawxd6>2. La etiqueta meta viewport</h2> <p data-astro-cid-e5rawxd6>
+Antes de comenzar a crear un diseño responsive,
+      debemos incluir una etiqueta especial dentro
+      del head de nuestro documento HTML.
+</p> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>&lt;meta name="viewport"
+      content="width=device-width, initial-scale=1.0"&gt;</code></pre> <p data-astro-cid-e5rawxd6>
+Esta etiqueta indica al navegador móvil que debe
+      adaptar el ancho inicial de la página al ancho
+      disponible del dispositivo.
+</p> <div class="table-wrapper" data-astro-cid-e5rawxd6> <table data-astro-cid-e5rawxd6> <thead data-astro-cid-e5rawxd6> <tr data-astro-cid-e5rawxd6> <th scope="col" data-astro-cid-e5rawxd6>Instrucción</th> <th scope="col" data-astro-cid-e5rawxd6>Significado</th> </tr> </thead> <tbody data-astro-cid-e5rawxd6> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>name="viewport"</code></td> <td data-astro-cid-e5rawxd6>Configura el área de visualización.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>width=device-width</code></td> <td data-astro-cid-e5rawxd6>Adapta el ancho inicial al dispositivo.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>initial-scale=1.0</code></td> <td data-astro-cid-e5rawxd6>Establece el nivel de zoom inicial.</td> </tr> </tbody> </table> </div> <details class="extra-example" data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>Ver dónde se coloca en HTML</summary> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport"
+          content="width=device-width, initial-scale=1.0"&gt;
+
+    &lt;title&gt;Mi página responsive&lt;/title&gt;
+
+    &lt;link rel="stylesheet" href="estilos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1&gt;Mi página web&lt;/h1&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre> </details> <aside class="key" data-astro-cid-e5rawxd6> <strong data-astro-cid-e5rawxd6>Recuerda.</strong>
+Incluye siempre la etiqueta meta viewport cuando
+      desarrolles una página web responsive.
+</aside> </section>  <section id="anchuras" data-astro-cid-e5rawxd6> <h2 data-astro-cid-e5rawxd6>3. Anchuras fijas y anchuras flexibles</h2> <p data-astro-cid-e5rawxd6>
+Uno de los problemas más habituales al crear una
+      página web es asignar tamaños demasiado grandes
+      que no pueden adaptarse a pantallas pequeñas.
+</p> <h3 data-astro-cid-e5rawxd6>3.1. Anchura fija</h3> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>main &#123;
+    width: 900px;
+&#125;</code></pre> <p data-astro-cid-e5rawxd6>
+El elemento tiene una anchura de 900 píxeles,
+      independientemente del espacio disponible.
+      Si la pantalla es más estrecha, puede aparecer
+      desplazamiento horizontal.
+</p> <div class="width-preview" data-astro-cid-e5rawxd6> <span data-astro-cid-e5rawxd6>Contenedor disponible</span> <div class="fixed-width-example" data-astro-cid-e5rawxd6>
+Elemento de anchura fija
+</div> </div> <h3 data-astro-cid-e5rawxd6>3.2. Anchura flexible</h3> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>main &#123;
+    width: 100%;
+&#125;</code></pre> <p data-astro-cid-e5rawxd6>
+El elemento ocupa el 100% de la anchura disponible
+      en su contenedor. De esta manera puede reducirse
+      cuando el espacio disponible disminuye.
+</p> <div class="width-preview" data-astro-cid-e5rawxd6> <span data-astro-cid-e5rawxd6>Contenedor disponible</span> <div class="flexible-width-example" data-astro-cid-e5rawxd6>
+Elemento de anchura flexible
+</div> </div> <h3 data-astro-cid-e5rawxd6>3.3. Limitar la anchura con max-width</h3> <p data-astro-cid-e5rawxd6>
+En una pantalla muy grande tampoco interesa que
+      determinados contenidos ocupen todo el espacio.
+      Podemos establecer un límite utilizando max-width.
+</p> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>main &#123;
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+&#125;</code></pre> <p data-astro-cid-e5rawxd6>
+El elemento ocupa el 90% del espacio disponible,
+      pero nunca supera los 900 píxeles de anchura.
+      Los márgenes automáticos permiten centrarlo.
+</p> <h3 data-astro-cid-e5rawxd6>3.4. Imágenes adaptables</h3> <p data-astro-cid-e5rawxd6>
+Una imagen demasiado grande puede sobresalir
+      de su contenedor. Podemos evitarlo con dos
+      propiedades muy sencillas.
+</p> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>img &#123;
+    max-width: 100%;
+    height: auto;
+&#125;</code></pre> <p data-astro-cid-e5rawxd6>
+La imagen puede reducirse cuando no dispone de
+      suficiente espacio y conserva sus proporciones
+      originales gracias a height: auto.
+</p> <aside class="key" data-astro-cid-e5rawxd6>
+El diseño responsive comienza utilizando elementos
+      flexibles. No siempre necesitamos media queries
+      para conseguir que un contenido se adapte.
+</aside> </section>  <section id="breakpoints" data-astro-cid-e5rawxd6> <h2 data-astro-cid-e5rawxd6>4. ¿Qué es un breakpoint?</h2> <p data-astro-cid-e5rawxd6>
+Un breakpoint, o punto de ruptura, es un ancho
+      a partir del cual decidimos modificar el diseño
+      de nuestra página web.
+</p> <p data-astro-cid-e5rawxd6>
+Por ejemplo, podemos establecer que nuestra página
+      tenga una apariencia para pantallas pequeñas
+      y otra para pantallas superiores a 768 píxeles.
+</p> <div class="breakpoint-diagram" data-astro-cid-e5rawxd6> <div class="breakpoint-mobile" data-astro-cid-e5rawxd6> <strong data-astro-cid-e5rawxd6>Pantallas pequeñas</strong> <span data-astro-cid-e5rawxd6>Hasta 768 px</span> </div> <div class="breakpoint-desktop" data-astro-cid-e5rawxd6> <strong data-astro-cid-e5rawxd6>Pantallas grandes</strong> <span data-astro-cid-e5rawxd6>Más de 768 px</span> </div> </div> <div class="breakpoint-caption" data-astro-cid-e5rawxd6>
+Punto de ruptura: 768 px
+</div> <p data-astro-cid-e5rawxd6>
+Los breakpoints no son valores obligatorios.
+      Podemos elegir otros puntos de ruptura según
+      las necesidades del contenido de nuestra página.
+</p> <div class="table-wrapper" data-astro-cid-e5rawxd6> <table data-astro-cid-e5rawxd6> <thead data-astro-cid-e5rawxd6> <tr data-astro-cid-e5rawxd6> <th scope="col" data-astro-cid-e5rawxd6>Ancho orientativo</th> <th scope="col" data-astro-cid-e5rawxd6>Uso habitual</th> </tr> </thead> <tbody data-astro-cid-e5rawxd6> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6>480 px</td> <td data-astro-cid-e5rawxd6>Pantallas pequeñas.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6>768 px</td> <td data-astro-cid-e5rawxd6>Transición hacia pantallas medianas.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6>1024 px</td> <td data-astro-cid-e5rawxd6>Pantallas de mayor tamaño.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6>1200 px</td> <td data-astro-cid-e5rawxd6>Escritorios amplios.</td> </tr> </tbody> </table> </div> <aside class="key" data-astro-cid-e5rawxd6>
+El navegador no necesita saber si estamos utilizando
+      un móvil o un ordenador. CSS puede adaptar el diseño
+      directamente al ancho de la ventana.
+</aside> </section>  <section id="media-html" data-astro-cid-e5rawxd6> <span class="part-label" data-astro-cid-e5rawxd6>PRIMERA TÉCNICA</span> <h2 data-astro-cid-e5rawxd6>5. Diferentes hojas de estilos: atributo media</h2> <p data-astro-cid-e5rawxd6>
+Hasta ahora hemos enlazado una hoja de estilos
+      utilizando la etiqueta link dentro del head.
+</p> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>&lt;link rel="stylesheet" href="estilos.css"&gt;</code></pre> <p data-astro-cid-e5rawxd6>
+Sin embargo, podemos añadir un atributo llamado
+<code data-astro-cid-e5rawxd6>media</code> que permite indicar bajo qué
+      condición queremos aplicar esa hoja de estilos.
+</p> <p data-astro-cid-e5rawxd6>
+De esta manera podemos crear un archivo CSS para
+      pantallas pequeñas y otro archivo para pantallas
+      grandes, sin modificar el contenido HTML.
+</p> <h3 data-astro-cid-e5rawxd6>5.1. Organización de los archivos</h3> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>mi-proyecto/
+├── index.html
+├── escritorio.css
+└── movil.css</code></pre> <div class="file-diagram" data-astro-cid-e5rawxd6> <div class="file html-file" data-astro-cid-e5rawxd6> <strong data-astro-cid-e5rawxd6>index.html</strong> <span data-astro-cid-e5rawxd6>Contenido de la página</span> </div> <div class="file-connector" aria-hidden="true" data-astro-cid-e5rawxd6>
+↓
+</div> <div class="css-files" data-astro-cid-e5rawxd6> <div class="file desktop-file" data-astro-cid-e5rawxd6> <strong data-astro-cid-e5rawxd6>escritorio.css</strong> <span data-astro-cid-e5rawxd6>Más de 768 px</span> </div> <div class="file mobile-file" data-astro-cid-e5rawxd6> <strong data-astro-cid-e5rawxd6>movil.css</strong> <span data-astro-cid-e5rawxd6>Hasta 768 px</span> </div> </div> </div> <h3 data-astro-cid-e5rawxd6>5.2. Enlazar las dos hojas de estilos</h3> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>&lt;link rel="stylesheet"
+      href="escritorio.css"
+      media="(width > 768px)"&gt;
+
+&lt;link rel="stylesheet"
+      href="movil.css"
+      media="(max-width: 768px)"&gt;</code></pre> <p data-astro-cid-e5rawxd6>
+La primera hoja se aplica cuando la ventana
+      tiene una anchura superior a 768 píxeles.
+</p> <p data-astro-cid-e5rawxd6>
+La segunda hoja se aplica cuando la anchura
+      es igual o inferior a 768 píxeles.
+</p> <div class="table-wrapper" data-astro-cid-e5rawxd6> <table data-astro-cid-e5rawxd6> <thead data-astro-cid-e5rawxd6> <tr data-astro-cid-e5rawxd6> <th scope="col" data-astro-cid-e5rawxd6>Atributo</th> <th scope="col" data-astro-cid-e5rawxd6>Función</th> </tr> </thead> <tbody data-astro-cid-e5rawxd6> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>rel</code></td> <td data-astro-cid-e5rawxd6>Indica que enlazamos una hoja de estilos.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>href</code></td> <td data-astro-cid-e5rawxd6>Indica dónde está el archivo CSS.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>media</code></td> <td data-astro-cid-e5rawxd6>Establece la condición de aplicación.</td> </tr> </tbody> </table> </div> <h3 data-astro-cid-e5rawxd6>5.3. Ejemplo práctico completo</h3> <p data-astro-cid-e5rawxd6>
+Vamos a crear una página cuyo fondo, cabecera
+      y tamaño de texto cambien según el ancho de
+      la ventana del navegador.
+</p> <details class="extra-example" open data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>Archivo index.html</summary> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+
+    &lt;meta name="viewport"
+          content="width=device-width, initial-scale=1.0"&gt;
+
+    &lt;title&gt;Diseño adaptable&lt;/title&gt;
+
+    &lt;link rel="stylesheet"
+          href="escritorio.css"
+          media="(width > 768px)"&gt;
+
+    &lt;link rel="stylesheet"
+          href="movil.css"
+          media="(max-width: 768px)"&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;header&gt;
+        &lt;h1&gt;Mi página web&lt;/h1&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;h2&gt;Bienvenidos&lt;/h2&gt;
+        &lt;p&gt;Esta página se adapta a diferentes pantallas.&lt;/p&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;Mi página web&lt;/p&gt;
+    &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre> </details> <details class="extra-example" open data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>Archivo escritorio.css</summary> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>body &#123;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: lightblue;
+&#125;
+
+header, footer &#123;
+    background-color: darkblue;
+    color: white;
+    text-align: center;
+    padding: 20px;
+&#125;
+
+main &#123;
+    width: 80%;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: white;
+    box-sizing: border-box;
+&#125;
+
+h1 &#123;
+    font-size: 36px;
+&#125;</code></pre> </details> <details class="extra-example" open data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>Archivo movil.css</summary> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>body &#123;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: lightyellow;
+&#125;
+
+header, footer &#123;
+    background-color: darkgreen;
+    color: white;
+    text-align: center;
+    padding: 10px;
+&#125;
+
+main &#123;
+    width: 95%;
+    margin: 15px auto;
+    padding: 10px;
+    background-color: white;
+    box-sizing: border-box;
+&#125;
+
+h1 &#123;
+    font-size: 24px;
+&#125;</code></pre> </details> <div class="example" data-astro-cid-e5rawxd6> <h3 data-astro-cid-e5rawxd6>Comparación de los resultados</h3> <div class="responsive-comparison" data-astro-cid-e5rawxd6> <div data-astro-cid-e5rawxd6> <h4 data-astro-cid-e5rawxd6>Vista de escritorio</h4> <p data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>escritorio.css</code></p> <div class="preview-desktop" data-astro-cid-e5rawxd6> <div class="preview-header" data-astro-cid-e5rawxd6>
+Mi página web
+</div> <div class="preview-main" data-astro-cid-e5rawxd6> <strong data-astro-cid-e5rawxd6>Bienvenidos</strong> <p data-astro-cid-e5rawxd6>Esta página se adapta a diferentes pantallas.</p> </div> <div class="preview-footer" data-astro-cid-e5rawxd6>
+Mi página web
+</div> </div> </div> <div data-astro-cid-e5rawxd6> <h4 data-astro-cid-e5rawxd6>Vista móvil</h4> <p data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>movil.css</code></p> <div class="preview-mobile" data-astro-cid-e5rawxd6> <div class="preview-header" data-astro-cid-e5rawxd6>
+Mi página web
+</div> <div class="preview-main" data-astro-cid-e5rawxd6> <strong data-astro-cid-e5rawxd6>Bienvenidos</strong> <p data-astro-cid-e5rawxd6>Esta página se adapta a diferentes pantallas.</p> </div> <div class="preview-footer" data-astro-cid-e5rawxd6>
+Mi página web
+</div> </div> </div> </div> </div> <h3 data-astro-cid-e5rawxd6>5.4. ¿Qué significan min-width y max-width?</h3> <div class="table-wrapper" data-astro-cid-e5rawxd6> <table data-astro-cid-e5rawxd6> <thead data-astro-cid-e5rawxd6> <tr data-astro-cid-e5rawxd6> <th scope="col" data-astro-cid-e5rawxd6>Condición</th> <th scope="col" data-astro-cid-e5rawxd6>Significado</th> </tr> </thead> <tbody data-astro-cid-e5rawxd6> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>(min-width: 768px)</code></td> <td data-astro-cid-e5rawxd6>768 px o más.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>(max-width: 768px)</code></td> <td data-astro-cid-e5rawxd6>768 px o menos.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>(width &gt; 768px)</code></td> <td data-astro-cid-e5rawxd6>Más de 768 px.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>(width &lt; 768px)</code></td> <td data-astro-cid-e5rawxd6>Menos de 768 px.</td> </tr> </tbody> </table> </div> <details class="extra-example" data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>
+¿Qué ocurre si las dos condiciones coinciden?
+</summary> <p data-astro-cid-e5rawxd6>
+Si utilizamos min-width: 768px en una hoja
+        y max-width: 768px en otra, ambas condiciones
+        se cumplen exactamente a 768 píxeles.
+</p> <p data-astro-cid-e5rawxd6>
+En ese caso se aplican ambas hojas de estilos.
+        Cuando existen declaraciones incompatibles,
+        CSS decide cuál prevalece mediante la cascada.
+</p> <p data-astro-cid-e5rawxd6>
+En nuestro ejemplo hemos utilizado width &gt; 768px
+        y max-width: 768px para evitar que las dos
+        condiciones coincidan.
+</p> </details> <aside class="key" data-astro-cid-e5rawxd6> <strong data-astro-cid-e5rawxd6>Aplicación práctica.</strong>
+Esta técnica permite resolver ejercicios en los
+      que se exige utilizar dos hojas de estilos
+      diferentes según el tamaño del navegador.
+</aside> </section>  <section id="media-css" data-astro-cid-e5rawxd6> <span class="part-label" data-astro-cid-e5rawxd6>SEGUNDA TÉCNICA</span> <h2 data-astro-cid-e5rawxd6>6. Media queries dentro de una hoja de estilos</h2> <p data-astro-cid-e5rawxd6>
+No es necesario crear diferentes archivos CSS
+      cada vez que queremos adaptar una página.
+      También podemos utilizar una única hoja de estilos
+      e introducir condiciones mediante la regla
+<code data-astro-cid-e5rawxd6>@media</code>.
+</p> <h3 data-astro-cid-e5rawxd6>6.1. Sintaxis</h3> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>@media (condición) &#123;
+
+    selector &#123;
+        propiedad: valor;
+    &#125;
+
+&#125;</code></pre> <p data-astro-cid-e5rawxd6>
+Dentro del bloque @media escribimos las reglas
+      CSS que queremos aplicar cuando se cumpla
+      la condición indicada.
+</p> <h3 data-astro-cid-e5rawxd6>6.2. Un ejemplo sencillo</h3> <div class="code-grid" data-astro-cid-e5rawxd6> <div data-astro-cid-e5rawxd6> <h4 data-astro-cid-e5rawxd6>HTML</h4> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>&lt;link rel="stylesheet"
+      href="estilos.css"&gt;</code></pre> </div> <div data-astro-cid-e5rawxd6> <h4 data-astro-cid-e5rawxd6>CSS</h4> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>body &#123;
+    background-color: lightblue;
+&#125;
+
+@media (max-width: 768px) &#123;
+
+    body &#123;
+        background-color: lightyellow;
+    &#125;
+
+&#125;</code></pre> </div> </div> <p data-astro-cid-e5rawxd6>
+El fondo es azul claro de forma general.
+      Cuando la ventana tiene 768 píxeles o menos,
+      la regla incluida dentro de @media cambia
+      el fondo a amarillo claro.
+</p> <div class="result" data-astro-cid-e5rawxd6> <h3 data-astro-cid-e5rawxd6>Demostración responsive real</h3> <div class="real-responsive-demo" data-astro-cid-e5rawxd6> <strong data-astro-cid-e5rawxd6>Reduce el ancho del navegador</strong> <p class="desktop-message" data-astro-cid-e5rawxd6>
+Estás viendo los estilos para pantallas grandes.
+</p> <p class="mobile-message" data-astro-cid-e5rawxd6>
+Estás viendo los estilos para pantallas pequeñas.
+</p> </div> <p data-astro-cid-e5rawxd6>
+Esta demostración utiliza una media query real.
+        Reduce el ancho de la ventana por debajo de
+        768 píxeles para observar el cambio.
+</p> </div> <h3 data-astro-cid-e5rawxd6>6.3. Podemos modificar varias propiedades</h3> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>h1 &#123;
+    font-size: 36px;
+    color: darkblue;
+&#125;
+
+@media (max-width: 768px) &#123;
+
+    h1 &#123;
+        font-size: 24px;
+        color: darkgreen;
+    &#125;
+
+    main &#123;
+        width: 95%;
+    &#125;
+
+&#125;</code></pre> <p data-astro-cid-e5rawxd6>
+Dentro de una media query podemos incluir tantas
+      reglas CSS como necesitemos.
+</p> <h3 data-astro-cid-e5rawxd6>6.4. Diferencia entre las dos técnicas</h3> <div class="table-wrapper" data-astro-cid-e5rawxd6> <table data-astro-cid-e5rawxd6> <thead data-astro-cid-e5rawxd6> <tr data-astro-cid-e5rawxd6> <th scope="col" data-astro-cid-e5rawxd6>Característica</th> <th scope="col" data-astro-cid-e5rawxd6>Atributo media</th> <th scope="col" data-astro-cid-e5rawxd6>Regla @media</th> </tr> </thead> <tbody data-astro-cid-e5rawxd6> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6>Dónde se escribe</td> <td data-astro-cid-e5rawxd6>HTML</td> <td data-astro-cid-e5rawxd6>CSS</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6>Qué condiciona</td> <td data-astro-cid-e5rawxd6>Una hoja de estilos</td> <td data-astro-cid-e5rawxd6>Un conjunto de reglas</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6>Archivos necesarios</td> <td data-astro-cid-e5rawxd6>Varias hojas en nuestro ejemplo</td> <td data-astro-cid-e5rawxd6>Una hoja puede ser suficiente</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6>Reutilización de estilos</td> <td data-astro-cid-e5rawxd6>Puede requerir estilos compartidos</td> <td data-astro-cid-e5rawxd6>Facilita mantener una base común</td> </tr> </tbody> </table> </div> <aside class="key" data-astro-cid-e5rawxd6>
+Ambas técnicas utilizan media queries.
+      La diferencia está en dónde escribimos la condición
+      y qué conjunto de estilos queda condicionado.
+</aside> </section>  <section id="enfoques" data-astro-cid-e5rawxd6> <h2 data-astro-cid-e5rawxd6>7. Mobile First y Desktop First</h2> <p data-astro-cid-e5rawxd6>
+Cuando diseñamos una página responsive debemos
+      decidir desde qué tamaño de pantalla vamos
+      a comenzar nuestro diseño.
+</p> <div class="approach-grid" data-astro-cid-e5rawxd6> <div class="approach-item" data-astro-cid-e5rawxd6> <h3 data-astro-cid-e5rawxd6>Mobile First</h3> <p data-astro-cid-e5rawxd6>
+Comenzamos diseñando para pantallas pequeñas.
+          Después añadimos estilos para pantallas
+          de mayor tamaño.
+</p> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>h1 &#123;
+    font-size: 24px;
+&#125;
+
+@media (min-width: 768px) &#123;
+
+    h1 &#123;
+        font-size: 36px;
+    &#125;
+
+&#125;</code></pre> <p data-astro-cid-e5rawxd6>
+Primero móvil, después pantallas grandes.
+</p> </div> <div class="approach-item" data-astro-cid-e5rawxd6> <h3 data-astro-cid-e5rawxd6>Desktop First</h3> <p data-astro-cid-e5rawxd6>
+Comenzamos diseñando para pantallas grandes.
+          Después modificamos los estilos para
+          pantallas más pequeñas.
+</p> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>h1 &#123;
+    font-size: 36px;
+&#125;
+
+@media (max-width: 768px) &#123;
+
+    h1 &#123;
+        font-size: 24px;
+    &#125;
+
+&#125;</code></pre> <p data-astro-cid-e5rawxd6>
+Primero escritorio, después pantallas pequeñas.
+</p> </div> </div> <aside class="key" data-astro-cid-e5rawxd6>
+Mobile First es un enfoque muy utilizado
+      en desarrollo web. Permite comenzar con un
+      diseño sencillo y ampliarlo cuando existe
+      más espacio disponible.
+</aside> </section>  <section id="columnas" data-astro-cid-e5rawxd6> <h2 data-astro-cid-e5rawxd6>8. Crear columnas adaptables con Grid</h2> <p data-astro-cid-e5rawxd6>
+Las media queries no solo permiten cambiar
+      colores o tamaños de letra. También podemos
+      modificar completamente la distribución
+      de los elementos.
+</p> <p data-astro-cid-e5rawxd6>
+Por ejemplo, podemos mostrar un catálogo
+      en una columna en móviles y en dos columnas
+      cuando existe suficiente espacio.
+</p> <div class="example" data-astro-cid-e5rawxd6> <div class="code-grid" data-astro-cid-e5rawxd6> <div data-astro-cid-e5rawxd6> <h3 data-astro-cid-e5rawxd6>HTML</h3> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>&lt;section class="catalogo"&gt;
+
+    &lt;article&gt;Producto A&lt;/article&gt;
+
+    &lt;article&gt;Producto B&lt;/article&gt;
+
+    &lt;article&gt;Producto C&lt;/article&gt;
+
+    &lt;article&gt;Producto D&lt;/article&gt;
+
+&lt;/section&gt;</code></pre> </div> <div data-astro-cid-e5rawxd6> <h3 data-astro-cid-e5rawxd6>CSS</h3> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>.catalogo &#123;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+&#125;
+
+@media (min-width: 768px) &#123;
+
+    .catalogo &#123;
+        grid-template-columns: repeat(2, 1fr);
+    &#125;
+
+&#125;</code></pre> </div> </div> <div class="result" data-astro-cid-e5rawxd6> <h3 data-astro-cid-e5rawxd6>Resultado responsive real</h3> <div class="catalogo-demo" data-astro-cid-e5rawxd6> <article data-astro-cid-e5rawxd6>Producto A</article> <article data-astro-cid-e5rawxd6>Producto B</article> <article data-astro-cid-e5rawxd6>Producto C</article> <article data-astro-cid-e5rawxd6>Producto D</article> </div> <p data-astro-cid-e5rawxd6>
+Reduce el ancho de la ventana para comprobar
+          cómo el catálogo pasa de dos columnas a una.
+</p> </div> </div> <p data-astro-cid-e5rawxd6>
+Hemos utilizado Mobile First: primero declaramos
+      una columna y después añadimos dos columnas
+      cuando el ancho alcanza los 768 píxeles.
+</p> <details class="extra-example" data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>Ampliación: añadir una tercera columna</summary> <p data-astro-cid-e5rawxd6>
+Podemos incorporar tantos puntos de ruptura
+        como necesitemos.
+</p> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>.catalogo &#123;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+&#125;
+
+@media (min-width: 768px) &#123;
+    .catalogo &#123;
+        grid-template-columns: repeat(2, 1fr);
+    &#125;
+&#125;
+
+@media (min-width: 1200px) &#123;
+    .catalogo &#123;
+        grid-template-columns: repeat(3, 1fr);
+    &#125;
+&#125;</code></pre> <p data-astro-cid-e5rawxd6>
+Ahora el catálogo puede mostrar una, dos o tres
+        columnas según el espacio disponible.
+</p> </details> </section>  <section id="comprobacion" data-astro-cid-e5rawxd6> <h2 data-astro-cid-e5rawxd6>9. ¿Cómo comprobar una página responsive?</h2> <p data-astro-cid-e5rawxd6>
+No necesitamos disponer de varios dispositivos
+      para comenzar a comprobar nuestro diseño.
+      Los navegadores incluyen herramientas que
+      permiten simular diferentes tamaños de pantalla.
+</p> <ol class="verification-steps" data-astro-cid-e5rawxd6> <li data-astro-cid-e5rawxd6>Abre tu página web en Google Chrome o Microsoft Edge.</li> <li data-astro-cid-e5rawxd6>Pulsa F12 para abrir las herramientas de desarrollo.</li> <li data-astro-cid-e5rawxd6>Pulsa Ctrl + Shift + M para activar la vista de dispositivos.</li> <li data-astro-cid-e5rawxd6>Selecciona el modo Responsive.</li> <li data-astro-cid-e5rawxd6>Modifica manualmente el ancho de la pantalla.</li> <li data-astro-cid-e5rawxd6>Comprueba el diseño a 375, 768 y 1024 píxeles.</li> </ol> <h3 data-astro-cid-e5rawxd6>¿Qué debemos comprobar?</h3> <ul data-astro-cid-e5rawxd6> <li data-astro-cid-e5rawxd6>Que el texto pueda leerse cómodamente.</li> <li data-astro-cid-e5rawxd6>Que las imágenes no sobresalgan del contenedor.</li> <li data-astro-cid-e5rawxd6>Que no aparezca desplazamiento horizontal innecesario.</li> <li data-astro-cid-e5rawxd6>Que los enlaces y botones puedan pulsarse fácilmente.</li> <li data-astro-cid-e5rawxd6>Que las media queries se apliquen correctamente.</li> <li data-astro-cid-e5rawxd6>Que no desaparezca información importante.</li> </ul> <aside class="key" data-astro-cid-e5rawxd6>
+Siempre que sea posible, realiza también una prueba
+      desde un teléfono móvil real. La simulación del
+      navegador es útil, pero no sustituye completamente
+      a las pruebas en dispositivos reales.
+</aside> </section>  <section id="practica" class="practice" data-astro-cid-e5rawxd6> <h2 data-astro-cid-e5rawxd6>10. Actividades prácticas</h2> <details class="extra-example" open data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>Actividad 1. Dos hojas de estilos</summary> <p data-astro-cid-e5rawxd6>
+Crea una página web sencilla que cambie
+        de apariencia cuando el ancho de la ventana
+        sea igual o inferior a 768 píxeles.
+</p> <ol data-astro-cid-e5rawxd6> <li data-astro-cid-e5rawxd6>Crea un documento index.html.</li> <li data-astro-cid-e5rawxd6>Incluye la etiqueta meta viewport.</li> <li data-astro-cid-e5rawxd6>Añade una cabecera, contenido principal y pie de página.</li> <li data-astro-cid-e5rawxd6>Crea una hoja llamada escritorio.css.</li> <li data-astro-cid-e5rawxd6>Crea otra hoja llamada movil.css.</li> <li data-astro-cid-e5rawxd6>Utiliza el atributo media para enlazar los archivos.</li> <li data-astro-cid-e5rawxd6>Modifica los colores y tamaños en cada hoja.</li> <li data-astro-cid-e5rawxd6>Comprueba el resultado desde el navegador.</li> </ol> <details data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>Ver orientación</summary> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>&lt;link rel="stylesheet"
+      href="escritorio.css"
+      media="(width > 768px)"&gt;
+
+&lt;link rel="stylesheet"
+      href="movil.css"
+      media="(max-width: 768px)"&gt;</code></pre> <p data-astro-cid-e5rawxd6>
+Recuerda que los tres archivos deben estar
+          correctamente enlazados y que cada hoja
+          debe incluir los estilos necesarios.
+</p> </details> </details> <details class="extra-example" data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>Actividad 2. Una única hoja de estilos</summary> <p data-astro-cid-e5rawxd6>
+Repite el ejercicio anterior utilizando
+        solamente un archivo CSS.
+</p> <ol data-astro-cid-e5rawxd6> <li data-astro-cid-e5rawxd6>Define los estilos generales de la página.</li> <li data-astro-cid-e5rawxd6>Utiliza @media para adaptar las pantallas pequeñas.</li> <li data-astro-cid-e5rawxd6>Cambia el fondo, el tamaño del título y los márgenes.</li> <li data-astro-cid-e5rawxd6>Comprueba que el resultado es equivalente.</li> </ol> <details data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>Ver orientación</summary> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>body &#123;
+    background-color: lightblue;
+&#125;
+
+h1 &#123;
+    font-size: 36px;
+&#125;
+
+@media (max-width: 768px) &#123;
+
+    body &#123;
+        background-color: lightyellow;
+    &#125;
+
+    h1 &#123;
+        font-size: 24px;
+    &#125;
+
+&#125;</code></pre> </details> </details> <details class="extra-example" data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>Actividad 3. Catálogo responsive</summary> <p data-astro-cid-e5rawxd6>
+Crea un catálogo de seis productos utilizando
+        CSS Grid.
+</p> <ul data-astro-cid-e5rawxd6> <li data-astro-cid-e5rawxd6>Una columna en pantallas pequeñas.</li> <li data-astro-cid-e5rawxd6>Dos columnas a partir de 768 píxeles.</li> <li data-astro-cid-e5rawxd6>Tres columnas a partir de 1200 píxeles.</li> </ul> <details data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>Ver orientación</summary> <pre data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>.catalogo &#123;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+&#125;
+
+@media (min-width: 768px) &#123;
+    .catalogo &#123;
+        grid-template-columns: repeat(2, 1fr);
+    &#125;
+&#125;
+
+@media (min-width: 1200px) &#123;
+    .catalogo &#123;
+        grid-template-columns: repeat(3, 1fr);
+    &#125;
+&#125;</code></pre> </details> </details> </section>  <section class="final-summary" data-astro-cid-e5rawxd6> <h2 data-astro-cid-e5rawxd6>11. Resumen del tema</h2> <div class="table-wrapper" data-astro-cid-e5rawxd6> <table data-astro-cid-e5rawxd6> <thead data-astro-cid-e5rawxd6> <tr data-astro-cid-e5rawxd6> <th scope="col" data-astro-cid-e5rawxd6>Concepto</th> <th scope="col" data-astro-cid-e5rawxd6>Para qué sirve</th> </tr> </thead> <tbody data-astro-cid-e5rawxd6> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>meta viewport</code></td> <td data-astro-cid-e5rawxd6>Configura la visualización en móviles.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>width: 100%</code></td> <td data-astro-cid-e5rawxd6>Utiliza el ancho disponible del contenedor.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>max-width</code></td> <td data-astro-cid-e5rawxd6>Limita la anchura máxima.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>height: auto</code></td> <td data-astro-cid-e5rawxd6>Ayuda a conservar las proporciones de las imágenes.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6>Breakpoint</td> <td data-astro-cid-e5rawxd6>Punto a partir del cual cambia el diseño.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>media</code></td> <td data-astro-cid-e5rawxd6>Condiciona una hoja de estilos enlazada desde HTML.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>@media</code></td> <td data-astro-cid-e5rawxd6>Condiciona determinadas reglas CSS.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>min-width</code></td> <td data-astro-cid-e5rawxd6>Establece una anchura mínima.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6><code data-astro-cid-e5rawxd6>max-width</code></td> <td data-astro-cid-e5rawxd6>Establece una anchura máxima.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6>Mobile First</td> <td data-astro-cid-e5rawxd6>Diseña primero para pantallas pequeñas.</td> </tr> <tr data-astro-cid-e5rawxd6> <td data-astro-cid-e5rawxd6>Desktop First</td> <td data-astro-cid-e5rawxd6>Diseña primero para pantallas grandes.</td> </tr> </tbody> </table> </div> </section>  <section id="autoevaluacion" data-astro-cid-e5rawxd6> <h2 data-astro-cid-e5rawxd6>12. Comprueba lo que has aprendido</h2> <p data-astro-cid-e5rawxd6>
+Responde mentalmente a las preguntas antes
+      de desplegar sus soluciones.
+</p> <details class="extra-example" data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>
+1. ¿Qué etiqueta HTML permite configurar la visualización móvil?
+</summary> <p data-astro-cid-e5rawxd6>
+La etiqueta meta viewport, situada dentro
+        del head del documento.
+</p> </details> <details class="extra-example" data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>
+2. ¿Qué propiedad impide que un elemento crezca demasiado?
+</summary> <p data-astro-cid-e5rawxd6>
+La propiedad max-width establece una
+        anchura máxima.
+</p> </details> <details class="extra-example" data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>
+3. ¿Qué atributo permite condicionar una hoja de estilos externa?
+</summary> <p data-astro-cid-e5rawxd6>
+El atributo media de la etiqueta link.
+</p> </details> <details class="extra-example" data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>
+4. ¿Qué regla permite aplicar estilos según el ancho desde CSS?
+</summary> <p data-astro-cid-e5rawxd6>
+La regla @media.
+</p> </details> <details class="extra-example" data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>
+5. ¿Qué significa max-width: 768px en una media query?
+</summary> <p data-astro-cid-e5rawxd6>
+Que la condición se cumple cuando el ancho
+        de la ventana es igual o inferior a 768 píxeles.
+</p> </details> <details class="extra-example" data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>
+6. ¿Qué enfoque comienza diseñando para pantallas pequeñas?
+</summary> <p data-astro-cid-e5rawxd6>
+Mobile First.
+</p> </details> <details class="extra-example" data-astro-cid-e5rawxd6> <summary data-astro-cid-e5rawxd6>
+7. ¿Es obligatorio utilizar siempre un breakpoint de 768px?
+</summary> <p data-astro-cid-e5rawxd6>
+No. Los puntos de ruptura deben elegirse
+        según las necesidades del contenido.
+</p> </details> </section> <nav class="topic-nav" aria-label="Lecciones"> <a href="/grid/">← Tema 8</a> <span></span> </nav> </main></div><footer><p>CSS Esencial · Material de estudio práctico</p><p>Para ampliar tus conocimientos, visita el <a href="https://resumencss.vercel.app/">manual completo de CSS</a>.</p></footer></body></html> 
