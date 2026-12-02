@@ -1,13 +1,49 @@
 ---
 import Base from '../layouts/Base.astro';
 import InfoGraphic from '../components/InfoGraphic.astro';
-const archivos = ['boxModel.png','cascada.png','Chuleta visual de CSS Flexbox y Grid.png','Chuleta Visual de CSS_ Flexbox y Grid.png','chuletadefflexgrid.png','conexionCssyHtml.png','cssesencial.png','cssIntro.jpeg','Diseño responsive_ espacios que se adaptan.png','display.png','espacio.png','flex2.png','flexbox1.png','fllexpadre.png','grid1.png','Guía básica de CSS y HTML en español.png','Guía visual del modelo de cajas CSS.png','Guía visual para dar estilo al texto.png','Imagen de ChatGPT 3 oct 2026, 12_33_18.png','Infografía CSS Grid_ Áreas y Layouts Responsive.png','Infografía de Selectores CSS.png','Infografía_ Display y flujo normal en CSS.png','Infografía_ Display y flujo normal.png','position.png','pseudoclases.png','responsive.png','resumen1.png','resumen2.png','resumenflex.png','selectores.png'];
-const titulo = (archivo) => archivo.replace(/\.(png|jpeg)$/i,'').replace(/_/g,' ');
+const bloques = [
+  { tema: 'Fundamentos y primeros pasos', recursos: [
+    ['cssIntro.jpeg', 'Introducción visual a HTML, CSS y diseño adaptable', 'Introducción a CSS', 'Úsala para distinguir el contenido que aporta HTML de la presentación que controla CSS y situar el diseño adaptable dentro del recorrido de aprendizaje.'],
+    ['conexionCssyHtml.png', 'Guía de conexión entre HTML y CSS, selectores y regla CSS', 'CSS y HTML: conexión y regla CSS', 'Resume dónde enlazar la hoja de estilos, las formas de aplicar CSS y las partes de una regla antes de escribir tus primeros ejemplos.'],
+    ['Guía básica de CSS y HTML en español.png', 'Guía básica sobre conexión entre HTML y CSS', 'Guía básica de CSS y HTML', 'Es una segunda referencia para comprobar cómo se relacionan etiquetas HTML, selectores y declaraciones CSS.'],
+    ['cssesencial.png', 'Resumen de propiedades esenciales de CSS', 'Propiedades esenciales de CSS', 'Consulta este mapa cuando necesites recordar qué propiedad modifica el color, el fondo, el texto, el tamaño o la visualización de una caja.'],
+    ['resumen1.png', 'Resumen visual de conceptos esenciales de CSS', 'Resumen visual I', 'Sirve como repaso rápido de las primeras decisiones de estilo antes de avanzar hacia la maquetación.'],
+    ['resumen2.png', 'Resumen visual de conceptos esenciales de CSS', 'Resumen visual II', 'Completa el repaso anterior con propiedades y relaciones que conviene reconocer antes de combinar técnicas.']
+  ]},
+  { tema: 'Selectores, cascada y pseudoclases', recursos: [
+    ['selectores.png', 'Infografía de selectores CSS', 'Selectores CSS', 'Muestra qué elementos alcanza cada selector básico y ayuda a diferenciar etiqueta, clase, identificador y relaciones entre elementos.'],
+    ['cascada.png', 'Infografía sobre cascada, especificidad y herencia', 'Cascada, especificidad y herencia', 'Revísala cuando dos reglas compitan: recuerda el orden de aparición, el peso de cada selector y qué estilos pueden heredarse.'],
+    ['pseudoclases.png', 'Infografía sobre sintaxis y ejemplos de pseudoclases CSS', 'Pseudoclases CSS', 'Te ayuda a reconocer condiciones automáticas como hover, enlaces visitados o la posición de un elemento, sin añadir clases al HTML.']
+  ]},
+  { tema: 'Color, texto y modelo de caja', recursos: [
+    ['Guía visual para dar estilo al texto.png', 'Guía sobre familia tipográfica, jerarquía y legibilidad', 'Estilo y legibilidad del texto', 'Relaciona familia, tamaño, peso y altura de línea con la jerarquía visual y la facilidad de lectura del contenido.'],
+    ['boxModel.png', 'Diagrama del modelo de caja y box sizing', 'Modelo de caja y box-sizing', 'Explica qué partes forman una caja y cómo border-box hace más predecible el ancho declarado de un elemento.'],
+    ['Guía visual del modelo de cajas CSS.png', 'Guía detallada del modelo de cajas CSS', 'Guía visual del modelo de cajas', 'Profundiza en contenido, padding, border y margin, con ejemplos de tamaños, límites y cálculo del espacio ocupado.'],
+    ['espacio.png', 'Diagrama para elegir entre padding, margin y gap', 'Padding, margin y gap', 'Úsala como una regla de decisión: padding crea aire dentro, margin separa cajas y gap separa hijos de un mismo contenedor.']
+  ]},
+  { tema: 'Flujo, visualización y posicionamiento', recursos: [
+    ['display.png', 'Infografía sobre display y flujo normal', 'Display y flujo normal', 'Compara block, inline e inline-block y aclara qué ocurre al ocultar elementos o mantenerlos dentro del flujo del documento.'],
+    ['position.png', 'Infografía sobre position y z index', 'Position y z-index', 'Consulta esta guía cuando necesites decidir respecto a qué referencia se coloca una caja o qué elemento queda por delante.']
+  ]},
+  { tema: 'Flexbox y Grid', recursos: [
+    ['flexbox1.png', 'Introducción a Flexbox, contenedor, hijos y ejes', 'Flexbox I', 'Presenta el contenedor flexible, sus hijos y los dos ejes que debes identificar antes de usar propiedades de alineación.'],
+    ['flex2.png', 'Flexbox: alineación, adaptación, grow y shrink', 'Flexbox II', 'Amplía Flexbox con dirección, wrap, tamaño base y reparto de espacio; consúltala cuando tus elementos no caben o necesitan adaptarse.'],
+    ['fllexpadre.png', 'Diagrama del padre Flexbox y sus hijos', 'Contenedor Flexbox', 'Recuerda que display:flex se aplica al padre y que solo los hijos directos pasan a ser flex items.'],
+    ['resumenflex.png', 'Resumen de propiedades Flexbox', 'Resumen Flexbox', 'Es una chuleta breve para relacionar justify-content, align-items, gap y wrap con el problema de distribución que resuelven.'],
+    ['Chuleta Visual de CSS_ Flexbox y Grid.png', 'Chuleta de referencia para Flexbox y CSS Grid', 'Chuleta visual de Flexbox y Grid', 'Compara las propiedades fundamentales de ambos sistemas y ayuda a decidir si el problema es de una dimensión o de filas y columnas.'],
+    ['chuletadefflexgrid.png', 'Guía visual de propiedades de Flexbox y Grid', 'Referencia de Flexbox y Grid', 'Ofrece recetas de uso frecuente para organizar menús, tarjetas y cuadrículas sin memorizar todas las propiedades.'],
+    ['grid1.png', 'Infografía sobre cuadrículas y CSS Grid', 'CSS Grid', 'Explica cómo construir columnas, filas y áreas; úsala al diseñar galerías, catálogos o páginas con una cuadrícula definida.']
+  ]},
+  { tema: 'Diseño responsive', recursos: [
+    ['responsive.png', 'Infografía sobre diseño responsive y espacio disponible', 'Diseño responsive', 'Resume cómo las medidas flexibles, los límites de ancho y las media queries permiten que el contenido responda al espacio disponible.'],
+    ['Diseño responsive_ espacios que se adaptan.png', 'Guía visual de tamaños de pantalla y diseño adaptable', 'Espacios que se adaptan', 'Muestra por qué no diseñamos para dispositivos concretos: una misma tarjeta debe adaptarse al ancho que realmente tiene.']
+  ]}
+];
 ---
 <Base title="Resumen visual · CSS Esencial">
   <p class="eyebrow">Recurso de consulta</p>
   <h1>Resumen visual</h1>
-  <p class="lead">Todas las infografías disponibles en el manual, reunidas para repasar los conceptos de forma visual. Pulsa una imagen para abrirla a tamaño completo.</p>
+  <p class="lead">Las infografías del manual están ordenadas por temática para que puedas repasar cada concepto en el momento adecuado. Pulsa una imagen para abrirla a tamaño completo.</p>
   <section class="visual-note"><h2>Cómo usar este resumen</h2><p>Consulta las infografías después de estudiar la lección correspondiente. Ayudan a recordar, pero no sustituyen la práctica con HTML y CSS.</p></section>
-  <div class="visual-grid">{archivos.map((archivo) => <InfoGraphic src={`/images/${archivo}`} alt={`Infografía de CSS: ${titulo(archivo)}`} caption={titulo(archivo)} />)}</div>
+  {bloques.map((bloque) => <section class="visual-section"><h2>{bloque.tema}</h2><div class="visual-grid">{bloque.recursos.map(([src, alt, caption, explicacion]) => <article class="visual-card"><InfoGraphic src={`/images/${src}`} alt={alt} caption={caption} /><p>{explicacion}</p></article>)}</div></section>)}
 </Base>
